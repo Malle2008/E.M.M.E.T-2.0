@@ -5,19 +5,30 @@ from dotenv import load_dotenv
 import numpy as np
 import skimage
 import skan
-import math
+from sys import platform
 
 load_dotenv()
 
 latest_frame = None
 frame_count = 0
-
+print("You are currently running: ", platform)
+if platform == "linux" or platform == "linux2": 
+    from picamera2 import Picamera2
+    picam2 = Picamera2()
+    config = picam2.create_prewview_configuration(main={"format": "BGR888", "size": (1280, 720)})
+    picam2.configure()
+    picam2.start()
 
 def read_camera_forever():
     global latest_frame, frame_count
-    camera = cv2.VideoCapture(0)
+    if platform == "win32": 
+        camera = cv2.VideoCapture(0)
+    
     while True:
-        read_succeeded, frame = camera.read()
+        if platform == "linux" or platform == "linux2": 
+            read_succeeded, frame = (True, picam2.capture_array())
+        elif platform == "win32":
+            read_succeeded, frame = camera.read()
         if read_succeeded:
             latest_frame = frame
             frame_count += 1
