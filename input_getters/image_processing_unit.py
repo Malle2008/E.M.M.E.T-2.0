@@ -15,7 +15,7 @@ print("You are currently running: ", platform)
 if platform == "linux" or platform == "linux2": 
     from picamera2 import Picamera2
     picam2 = Picamera2()
-    config = picam2.create_prewview_configuration(main={"format": "BGR888", "size": (1280, 720)})
+    config = picam2.create_preview_configuration(main={"format": "BGR888", "size": (1280, 720)})
     picam2.configure()
     picam2.start()
 
