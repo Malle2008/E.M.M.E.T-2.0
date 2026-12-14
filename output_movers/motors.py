@@ -1,4 +1,3 @@
-
 from buildhat import Motor
 import math
 
